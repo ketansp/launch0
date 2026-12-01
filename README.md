@@ -12,7 +12,7 @@ Launch0 is an OS for the busy — a fast, text-only home screen that becomes the
 
 - Minimal, text-based home screen — no icons, no distractions
 - Instant app search with auto-launch — type and go
-- Gesture shortcuts: swipe left/right for apps, swipe down for notifications, double tap to lock
+- Gesture shortcuts: swipe left/right for apps, swipe down for notifications
 - Screen time tracking to stay aware of your usage
 - Customizations: resize text, rename apps, hide unused apps, status bar toggle, text alignment
 - Daily wallpaper updates

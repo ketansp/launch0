@@ -22,8 +22,6 @@
     <string name="set_as_default_launcher_u"><u>Set as default launcher</u></string>
     <string name="set_as_default_launcher_first">Set Launch0 default first</string>
     <string name="app_text_color">Text color</string>
-    <string name="double_tap_to_lock_screen">Double tap to lock</string>
-    <string name="admin_permission_message">Launch0 promises to use lock screen permission responsibly. Launch0 does not collect or share any data.</string>
     <string name="about">About</string>
     <string name="off">Off</string>
     <string name="on">On</string>
@@ -108,7 +106,6 @@
     <string name="pro_message">Launch0 is a fork of Olauncher. Check out the original Olauncher and its pro version for extra features like weather, widgets, fonts, folders, AMOLED wallpapers, and so on.</string>
     <string name="wallpaper_message">Launch0 offers beautiful new wallpapers every hour. Give your homescreen a fresh new look throughout the day, for free!
         \n\nWant to try it?</string>
-    <string name="accessibility_service_description">Locks your screen when you double-tap Launch0\'s home screen. This service cannot read screen content, does not observe other apps, and does not collect or share any data.</string>
     <string name="support_olauncher_for_free">Support Launch0 for free by using our Amazon affiliate link.</string>
     <string name="support_olauncher_message">Every time you buy something using our link, we get a small commission. Please save the link and use it whenever you shop online.\nThank you!</string>
     <string name="open">Open link</string>
@@ -130,20 +127,12 @@
     <string name="swipe_down_for">Swipe down for</string>
     <string name="search">Search</string>
     <string name="notifications">Notifications</string>
-    <string name="accessibility_disclosure">Launch0 uses Android\'s Accessibility Service API for one purpose only: to lock your screen when you double-tap the home screen.\n\nThis service cannot see or read anything on your screen, does not observe other apps or what you type, and does not collect or share any data. All it can do is trigger Android\'s lock-screen action.\n\nTo use this feature, turn on Launch0 in your device\'s accessibility settings. You can turn it off there at any time.</string>
     <string name="accept">Accept</string>
     <string name="permission">Permission</string>
-    <string name="double_tap_lock">Double tap to lock</string>
-    <string name="enable">Enable</string>
-    <string name="disable">Disable</string>
-    <string name="not_working"><u>Not working?</u></string>
     <string name="info">Info</string>
     <string name="delete">Uninstall</string>
     <string name="text_size">Text size</string>
-    <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>
-    <string name="please_turn_on_double_tap_to_unlock">Please turn on double tap to lock</string>
-    <string name="launcher_failed_to_lock_device">Launch0 failed to lock device.\nPlease check your app settings.</string>
     <string name="long_press_to_select_app">Long press to select app</string>
     <string name="unable_to_open_app">Unable to open app</string>
     <string name="copied">Copied</string>

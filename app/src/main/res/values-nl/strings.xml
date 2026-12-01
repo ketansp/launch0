@@ -5,8 +5,6 @@
     <string name="set_as_default_launcher_u"><u>Stel in als standaard launcher</u></string>
     <string name="set_as_default_launcher_first">Stel Launch0 eerst in als standaard</string>
     <string name="app_text_color">Tekstkleur</string>
-    <string name="double_tap_to_lock_screen">Dubbel tik om te vergrendelen</string>
-    <string name="admin_permission_message">Launch0 belooft de toestemming voor vergrendelingsscherm verantwoord te gebruiken. Launch0 verzamelt of deelt geen gegevens.</string>
     <string name="about">Over</string>
     <string name="off">Uit</string>
     <string name="on">Aan</string>
@@ -69,7 +67,6 @@
         \n\nHet is ook de beste manier om de ontwikkelaars van Launch0 te steunen. Bekijk het eens!</string>
     <string name="wallpaper_message">Launch0 biedt elk uur mooie nieuwe achtergronden. Geef je startscherm de hele dag een frisse nieuwe look, gratis!
         \n\nWil je het proberen?</string>
-    <string name="accessibility_service_description">Vergrendelt je scherm wanneer je dubbel tikt op het startscherm van Launch0. Deze dienst kan geen scherminhoud lezen, houdt geen andere apps bij en verzamelt of deelt geen gegevens.</string>
     <string name="support_olauncher_for_free">Steun Launch0 gratis door onze Amazon-affiliatelink te gebruiken.</string>
     <string name="support_olauncher_message">Elke keer dat je iets koopt via onze link, ontvangen wij een kleine commissie. Bewaar de link en gebruik deze wanneer je online winkelt.\nDank je!</string>
     <string name="open">Link openen</string>
@@ -91,20 +88,12 @@
     <string name="swipe_down_for">Veeg omlaag voor</string>
     <string name="search">Zoeken</string>
     <string name="notifications">Meldingen</string>
-    <string name="accessibility_disclosure">Launch0 gebruikt de Accessibility Service API van Android voor één doel: je scherm vergrendelen wanneer je dubbel tikt op het startscherm.\n\nDeze dienst kan niets op je scherm zien of lezen, houdt geen andere apps of je invoer bij en verzamelt of deelt geen gegevens. Het enige wat hij kan, is de vergrendelactie van Android uitvoeren.\n\nOm deze functie te gebruiken, schakel je Launch0 in bij de toegankelijkheidsinstellingen van je apparaat. Je kunt het daar op elk moment weer uitschakelen.</string>
     <string name="accept">Accepteren</string>
     <string name="permission">Toestemming</string>
-    <string name="double_tap_lock">Dubbel tik om te vergrendelen</string>
-    <string name="enable">Inschakelen</string>
-    <string name="disable">Uitschakelen</string>
-    <string name="not_working"><u>Werkt niet?</u></string>
     <string name="info">Info</string>
     <string name="delete">Verwijderen</string>
     <string name="text_size">Tekstgrootte</string>
-    <string name="enabled">Ingeschakeld</string>
     <string name="disabled">Uitgeschakeld</string>
-    <string name="please_turn_on_double_tap_to_unlock">Schakel dubbel tik om te vergrendelen in</string>
-    <string name="launcher_failed_to_lock_device">Launch0 kon het apparaat niet vergrendelen.\nControleer je app-instellingen.</string>
     <string name="long_press_to_select_app">Lang indrukken om app te selecteren</string>
     <string name="unable_to_open_app">Kan app-info niet openen</string>
     <string name="copied">Gekopieerd</string>

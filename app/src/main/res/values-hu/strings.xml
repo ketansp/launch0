@@ -5,8 +5,6 @@
     <string name="set_as_default_launcher_u"><u>Beállítás alapért. indítóként</u></string>
     <string name="set_as_default_launcher_first">Beállítás alapértelmezett indítóként</string>
     <string name="app_text_color">Szövegszín</string>
-    <string name="double_tap_to_lock_screen">Dupla koppintás a képernyő lezárásához</string>
-    <string name="admin_permission_message">Az Launch0 vállalja, hogy felelősségteljesen használja a képernyő lezárásához szükséges engedélyt. Az Launch0 nem gyűjt vagy oszt meg semmilyen adatot.</string>
     <string name="about">Névjegy</string>
     <string name="off">Ki</string>
     <string name="on">Be</string>
@@ -69,7 +67,6 @@
         \n\nEz a legjobb módja annak, hogy támogassa az Launch0 fejlesztőit. Tekintse meg őket!</string>
     <string name="wallpaper_message">Az Launch0 óránként gyönyörű, új háttérképeket kínál, amelyekkel frissen tarthatja kezdőképernyőjét, ingyen!
         \n\nSzeretné kipróbálni?</string>
-    <string name="accessibility_service_description">Lezárja a képernyőt, amikor duplán koppint a Launch0 kezdőképernyőjére. Ez a szolgáltatás nem tudja olvasni a képernyő tartalmát, nem figyeli a többi alkalmazást, és semmilyen adatot nem gyűjt vagy oszt meg.</string>
     <string name="support_olauncher_for_free">Támogasson minket ingyenesen az Amazon affiliate linkünk használatával.</string>
     <string name="support_olauncher_message">Minden alkalommal, amikor vásárol valamit a linkünket használva, egy kis jutalékot kapunk. Kérjük, mentse el a linket, és használja fel, amikor csak online vásárol.
         \n\nKöszönjük!</string>
@@ -93,20 +90,12 @@
     <string name="swipe_down_for">Simítson lefelé a következőért</string>
     <string name="search">Keresés</string>
     <string name="notifications">Értesítések</string>
-    <string name="accessibility_disclosure">A Launch0 az Android Accessibility Service API-ját egyetlen célra használja: a képernyő lezárására, amikor duplán koppint a kezdőképernyőre.\n\nEz a szolgáltatás semmit sem lát és nem olvas a képernyőn, nem figyeli a többi alkalmazást vagy azt, amit beír, és semmilyen adatot nem gyűjt vagy oszt meg. Kizárólag az Android képernyőzárási műveletét tudja elindítani.\n\nA funkció használatához kapcsolja be a Launch0-t az eszköz kisegítő lehetőségeinek beállításaiban. Ott bármikor ki is kapcsolhatja.</string>
     <string name="accept">Elfogad</string>
     <string name="permission">Engedély</string>
-    <string name="double_tap_lock">Dupla koppintás a lezáráshoz</string>
-    <string name="enable">Engedélyezés</string>
-    <string name="disable">Letiltás</string>
-    <string name="not_working"><u>Nem működik?</u></string>
     <string name="info">Információ</string>
     <string name="delete">Törlés</string>
     <string name="text_size">Szövegméret</string>
-    <string name="enabled">Engedélyezve</string>
     <string name="disabled">Letiltva</string>
-    <string name="please_turn_on_double_tap_to_unlock">Kérjük, kapcsolja be a dupla koppintást a lezáráshoz</string>
-    <string name="launcher_failed_to_lock_device">Az Launch0 nem tudta lezárni az eszközt.\nKérjük, ellenőrizze az alkalmazás beállításait.</string>
     <string name="long_press_to_select_app">Hosszan nyomva tartás az alkalmazás kiválasztásához</string>
     <string name="unable_to_open_app">Nem lehet megnyitni az alkalmazás infóit</string>
     <string name="copied">Másolva</string>

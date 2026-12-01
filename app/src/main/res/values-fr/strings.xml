@@ -5,8 +5,6 @@
     <string name="set_as_default_launcher_u"><u>Définir comme lanceur par défaut</u></string>
     <string name="set_as_default_launcher_first">Définir comme lanceur par défaut</string>
     <string name="app_text_color">Couleur du texte</string>
-    <string name="double_tap_to_lock_screen">Double appui pour verrouiller</string>
-    <string name="admin_permission_message">Launch0 promet d\'utiliser l\'autorisation d\'écran de verrouillage de manière responsable. Launch0 ne collecte ni ne partage aucune donnée.</string>
     <string name="about">À propos</string>
     <string name="off">Désactivé</string>
     <string name="on">Activé</string>
@@ -67,7 +65,6 @@
         \n\nC\'est aussi le meilleur moyen de soutenir les développeurs d\'Launch0. Jetez-y un œil !</string>
     <string name="wallpaper_message">Launch0 propose de superbes fonds d\'écran nouveaux toutes les heures. Donne un nouveau look à ton écran d\'accueil tout au long de la journée, gratuitement!
         \n\nTu veux essayer?</string>
-    <string name="accessibility_service_description">Verrouille votre écran lorsque vous appuyez deux fois sur l\'écran d\'accueil de Launch0. Ce service ne peut pas lire le contenu de l\'écran, n\'observe pas les autres applications et ne collecte ni ne partage aucune donnée.</string>
     <string name="support_olauncher_for_free">Soutenez Launch0 gratuitement en utilisant notre lien d\'affiliation Amazon.</string>
     <string name="support_olauncher_message">Chaque fois que vous achetez quelque chose en utilisant notre lien, nous recevons une petite commission. Enregistrez le lien et utilisez le chaque fois que vous commandez en ligne. Merci!</string>
     <string name="open">Ouvrir le lien</string>
@@ -89,21 +86,12 @@
     <string name="swipe_down_for">Balayer vers le bas pour</string>
     <string name="search">Rechercher</string>
     <string name="notifications">Notifications</string>
-    <string name="accessibility_disclosure">Launch0 utilise l\'API Accessibility Service d\'Android dans un seul but : verrouiller votre écran lorsque vous appuyez deux fois sur l\'écran d\'accueil.\n\nCe service ne peut ni voir ni lire le contenu de votre écran, n\'observe pas les autres applications ni ce que vous saisissez, et ne collecte ni ne partage aucune donnée. Il peut uniquement déclencher l\'action de verrouillage d\'Android.\n\nPour utiliser cette fonctionnalité, activez Launch0 dans les paramètres d\'accessibilité de votre appareil. Vous pouvez la désactiver à tout moment au même endroit.</string>
     <string name="accept">Accepter</string>
     <string name="permission">Autorisation</string>
-    <string name="double_tap_lock">Appuyer deux fois pour verrouiller</string>
-    <string name="enable">Activer</string>
-    <string name="disable">Désactiver</string>
-    <string name="not_working"><u>Ne fonctionne pas?</u></string>
     <string name="info">Info</string>
     <string name="delete">Supprimer</string>
     <string name="text_size">Taille du texte</string>
-    <string name="enabled">Activé</string>
     <string name="disabled">Désactivé</string>
-    <string name="please_turn_on_double_tap_to_unlock">Veuillez appuyer deux fois pour verrouiller.</string>
-    <string name="launcher_failed_to_lock_device">Launch0 n\'a pas réussi à verrouiller le téléphone.
-        Veuillez vérifier les paramètres de votre application.</string>
     <string name="long_press_to_select_app">Appuyez longuement pour sélectionner une application.</string>
     <string name="unable_to_open_app">Impossible d\'ouvrir les informations sur l\'application</string>
     <string name="copied">Copié</string>

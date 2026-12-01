@@ -5,8 +5,6 @@
     <string name="set_as_default_launcher_u"><u>Зробити лаунчером за замовчування</u></string>
     <string name="set_as_default_launcher_first">Зробити лаунчером за замовчування</string>
     <string name="app_text_color">Кольор тексту</string>
-    <string name="double_tap_to_lock_screen">Блокування подвійним тапом</string>
-    <string name="admin_permission_message">Launch0 обіцяє відповідально використовувати роздільну здатність екрана блокування. Launch0 не збирає і не передає будь-які дані.</string>
     <string name="about">Про нас</string>
     <string name="off">Викл</string>
     <string name="on">Вкл</string>
@@ -68,7 +66,6 @@
         \n\nЦе також найкращий спосіб підтримати розробників Launch0. Ознайомтеся!</string>
     <string name="wallpaper_message">Launch0 пропонує красиві нові шпалери щогодини. Дайте вашому головному екрану новий вигляд протягом дня, безкоштовно!
         \n\nХочете спробувати?</string>
-    <string name="accessibility_service_description">Блокує екран, коли ви двічі торкаєтеся головного екрана Launch0. Ця служба не може зчитувати вміст екрана, не відстежує інші застосунки і не збирає та не передає жодних даних.</string>
     <string name="support_olauncher_for_free">Підтримайте Launch0 безкоштовно, використовуючи наше партнерське посилання Amazon.</string>
     <string name="support_olauncher_message">Щоразу, коли ви купуєте щось за нашим посиланням, ми отримуємо невелику комісію. Будь ласка, збережіть посилання та використовуйте його для здійснення покупок в Інтернеті.\nСпасибі!</string>
     <string name="open">Відкрити посилання</string>
@@ -91,20 +88,12 @@
     <string name="swipe_down_for">Проведіть вниз для</string>
     <string name="search">Пошук</string>
     <string name="notifications">Повідомлення</string>
-    <string name="accessibility_disclosure">Launch0 використовує API Accessibility Service системи Android лише для однієї мети: блокувати екран, коли ви двічі торкаєтеся головного екрана.\n\nЦя служба не може бачити чи зчитувати вміст екрана, не відстежує інші застосунки та те, що ви вводите, і не збирає та не передає жодних даних. Вона може лише виконати системну дію блокування екрана.\n\nЩоб користуватися цією функцією, увімкніть Launch0 у налаштуваннях спеціальних можливостей пристрою. Вимкнути її там можна будь-коли.</string>
     <string name="accept">Прийняти</string>
     <string name="permission">Дозвіл</string>
-    <string name="double_tap_lock">Блокування подвійним дотиком</string>
-    <string name="enable">Включити</string>
-    <string name="disable">Виключити</string>
-    <string name="not_working"><u>Не працює?</u></string>
     <string name="info">Інформація</string>
     <string name="delete">Видалити</string>
     <string name="text_size">Розмір тексту</string>
-    <string name="enabled">Включено</string>
     <string name="disabled">Виключено</string>
-    <string name="please_turn_on_double_tap_to_unlock">Будь ласка, увімкніть подвійний дотик для блокування</string>
-    <string name="launcher_failed_to_lock_device">Launch0 не вдалося заблокувати пристрій.\nБудь ласка, перевірте налаштування вашої програми.</string>
     <string name="long_press_to_select_app">Тривале натискання для вибору програми</string>
     <string name="unable_to_open_app">Неможливо відкрити інформацію про програму</string>
     <string name="copied">Скопійовано</string>

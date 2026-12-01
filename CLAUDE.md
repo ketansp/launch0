@@ -49,14 +49,12 @@ launch0/
 │       │   │   ├── AppUsageStats.kt
 │       │   │   ├── Extensions.kt      # Kotlin extension functions
 │       │   │   ├── FakeHomeActivity.kt # Used for launcher reset trick
-│       │   │   ├── MyAccessibilityService.kt
 │       │   │   ├── PinItemActivity.kt
 │       │   │   ├── SingleLiveEvent.kt  # One-shot LiveData events
 │       │   │   ├── Utils.kt           # Utility functions (app list, wallpaper, etc.)
 │       │   │   ├── WallpaperWorker.kt  # WorkManager periodic wallpaper job
 │       │   │   └── usageStats/        # Screen time tracking
 │       │   ├── listener/
-│       │   │   ├── DeviceAdmin.kt
 │       │   │   ├── OnSwipeTouchListener.kt
 │       │   │   └── ViewSwipeTouchListener.kt
 │       │   └── ui/
@@ -183,6 +181,6 @@ The project intentionally keeps dependencies minimal. Do not add unnecessary dep
 
 6. **The `Prefs` class is verbose by design** — each home app slot (1-8) has its own set of preference keys. This is the existing pattern; follow it for consistency.
 
-7. **Accessibility service is NOT an accessibility tool** — `MyAccessibilityService` exists only for double-tap-to-lock on Android 9+. Never set `android:isAccessibilityTool="true"`: Google Play rejected the app for that in November 2026. Keep the service unable to observe anything (no `accessibilityEventTypes`, `canRetrieveWindowContent="false"`; the home screen triggers it with a package-private broadcast), and keep the in-app prominent disclosure + Accept/Not now consent in `SettingsFragment` as the only route to the system accessibility settings. If its behavior changes, update the disclosure strings, `docs/privacy.md` and the Play listing's accessibility paragraph together.
+7. **No accessibility service or device admin** — double-tap-to-lock (an AccessibilityService on Android 9+, device admin `lockNow()` on 7–8) was removed in December 2026 after Google Play rejected `android:isAccessibilityTool="true"` (Launch0 is not an accessibility tool). Do not add an accessibility service, device admin, or `BIND_ACCESSIBILITY_SERVICE` without being asked. If the feature is revived, start from commit `31d4d1f` in ketansp/launch0#87 (narrowed service with no events and `canRetrieveWindowContent="false"`, triggered by a package-private broadcast, plus an in-app prominent disclosure with Accept / Not now consent), never set `isAccessibilityTool`, and update `docs/privacy.md` and the Play listing at the same time.
 
 8. **Branch workflow**: Create feature branches from `master`. Test on real devices when touching UI code. Keep changes focused and minimal.

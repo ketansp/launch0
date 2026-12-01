@@ -26,20 +26,12 @@
     <string name="swipe_down_for">Wischen Sie nach unten für</string>
     <string name="search">Suchen</string>
     <string name="notifications">Benachrichtigungen</string>
-    <string name="accessibility_disclosure">Launch0 nutzt die Accessibility Service API (Bedienungshilfen) von Android nur für einen einzigen Zweck: um Ihren Bildschirm zu sperren, wenn Sie doppelt auf den Startbildschirm tippen.\n\nDieser Dienst kann nichts auf Ihrem Bildschirm sehen oder lesen, beobachtet weder andere Apps noch Ihre Eingaben und erfasst oder teilt keinerlei Daten. Er kann ausschließlich die Sperraktion von Android auslösen.\n\nUm diese Funktion zu nutzen, aktivieren Sie Launch0 in den Bedienungshilfe-Einstellungen Ihres Geräts. Dort können Sie sie jederzeit wieder deaktivieren.</string>
     <string name="accept">Akzeptieren</string>
     <string name="permission">Erlaubnis</string>
-    <string name="double_tap_lock">Zum Sperren zweimal tippen</string>
-    <string name="enable">Aktivieren</string>
-    <string name="disable">Deaktivieren</string>
-    <string name="not_working"><u>Funktioniert nicht?</u></string>
     <string name="info">Die Info</string>
     <string name="delete">Löschen</string>
     <string name="text_size">Textgröße</string>
-    <string name="enabled">Aktiviert</string>
     <string name="disabled">Deaktiviert</string>
-    <string name="please_turn_on_double_tap_to_unlock">Zum Sperren bitte Doppeltippen aktivieren</string>
-    <string name="launcher_failed_to_lock_device">Launch0 konnte das Gerät nicht sperren. Bitte überprüfen Sie Ihre App-Einstellungen.</string>
     <string name="long_press_to_select_app">Lange drücken, um die App auszuwählen</string>
     <string name="unable_to_open_app">App-Informationen können nicht geöffnet werden</string>
     <string name="copied">Kopiert</string>
@@ -48,8 +40,6 @@
     <string name="adapter_show">Zeigen</string>
     <string name="adapter_hide">Verstecken</string>
     <string name="app_text_color">Textfarbe</string>
-    <string name="double_tap_to_lock_screen">Zum Sperren zweimal tippen</string>
-    <string name="admin_permission_message">Launch0 verspricht, verantwortungsvoll mit der Sperrbildschirmberechtigung umzugehen. Launch0 sammelt oder gibt keine Daten weiter.</string>
     <string name="about">Über</string>
     <string name="off">Aus</string>
     <string name="on">Ein</string>
@@ -100,7 +90,6 @@
         \n\nEs ist auch der beste Weg, die Entwickler von Launch0 zu unterstützen. Schau es dir an!</string>
     <string name="wallpaper_message">Launch0 bietet stündlich wunderschöne neue Wallpapers. Verleihe deinem Homescreen den ganzen Tag über ein frisches Aussehen – kostenlos!
         \n\nMöchtest du es ausprobieren?</string>
-    <string name="accessibility_service_description">Sperrt Ihren Bildschirm, wenn Sie doppelt auf den Startbildschirm von Launch0 tippen. Dieser Dienst kann keine Bildschirminhalte lesen, beobachtet keine anderen Apps und erfasst oder teilt keinerlei Daten.</string>
     <string name="support_olauncher_for_free">Unterstützen Sie Launch0 kostenlos, indem Sie unseren Amazon-Partnerlink verwenden.</string>
     <string name="support_olauncher_message">Jedes Mal, wenn Sie über unseren Link etwas kaufen, erhalten wir eine kleine Provision. Bitte speichern Sie den Link und verwenden Sie ihn bei jedem Online-Einkauf. Dan­ke­schön!</string>
     <string name="open">Verbindung öffnen</string>

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: 18 July 2026**
+**Last updated: 1 December 2026**
 
 Launch0 is a text-only home screen for Android. It is built so that privacy is a property of how the app *works*, not a promise you have to trust. There is no telemetry to turn off, because none was ever added. There is no account to create, no profile to build, and no server for your data to travel to — Launch0 doesn't even request permission to use the internet.
 
@@ -71,23 +71,11 @@ Launch0 requests only the permissions its features need, and nearly all of them 
 | Request delete packages | Uninstalling an app from the drawer | Only when you uninstall |
 | Microphone (`RECORD_AUDIO`) | Recording voice notes in Notes | Only if you record a voice note |
 | Usage access (`PACKAGE_USAGE_STATS`) | Showing screen time next to your apps | Optional |
-| Accessibility service | Double-tap-to-lock gesture (Android 9+) | Optional, off by default |
 | Notification access | Holding notifications for Do Not Disturb | Optional |
-| Device admin | Double-tap-to-lock gesture (older Android) | Optional, off by default |
 
 ### The app list
 
 To be a launcher, Launch0 needs to know which apps are installed so it can show and open them. It reads this list from the Android system on your device. The list is used only to display and launch your apps (including work-profile and dual-app entries) and to let you rename or hide them. It is never uploaded, and any customizations you make — hidden apps, renamed apps, home-screen picks — are stored only in Launch0's private storage.
-
-### Accessibility service
-
-Google requires apps to explain their use of accessibility services clearly, so to be explicit: Launch0 uses Android's AccessibilityService API for **one purpose only — to lock your screen when you double-tap the home screen.** Launch0 is not an accessibility tool, and the service is:
-
-- **Off by default** and entirely optional; Launch0 works fully without it. Before sending you to Android's settings to turn it on, Launch0 explains what the service does and asks for your consent.
-- **Unable to see anything.** It is configured to receive no accessibility events and has no permission to read window content, so Android never gives it information about what is on your screen, what you type, or which apps you use.
-- **Not used to collect, log, or transmit anything.** When you double-tap the home screen, Launch0 sends the service a private in-app message and the service invokes Android's "lock screen" action. That is all it does.
-
-On Android versions older than 9, the same double-tap-to-lock gesture uses the **device administrator** API instead. Launch0 requests only the lock-screen capability; it cannot wipe your device, change your password, or enforce any other policy.
 
 ### Notification access (Do Not Disturb)
 
