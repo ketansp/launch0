@@ -75,7 +75,6 @@ import HomePage from "./.vitepress/components/HomePage/HomePage.vue";
 | Swipe left | Open Notes (or an app) |
 | Swipe right | Open right app |
 | Swipe down | Notifications or search |
-| Double tap | Lock screen |
 | Long press | Open settings |
 
 </template>
@@ -96,7 +95,6 @@ import HomePage from "./.vitepress/components/HomePage/HomePage.vue";
 * [Rename apps](/guide/features#app-drawer)
 * [Hide apps](/guide/features#app-drawer)
 * [Work profile support](/guide/features#work-profile)
-* [Double tap to lock](/guide/features#gestures)
 * [Customizable text size](/guide/features#appearance)
 * [Status bar toggle](/guide/features#appearance)
 * [App alignment options](/guide/features#home-screen)

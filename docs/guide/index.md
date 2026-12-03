@@ -35,7 +35,6 @@ Start typing an app name in the app drawer to auto-launch it.
 | Swipe left | Open Notes (or an app) |
 | Swipe right | Open right app |
 | Swipe down | Notifications or search |
-| Double tap | Lock screen |
 | Long press | Open settings |
 
 Swipe-left and swipe-down actions are configurable in **Settings > Gestures**.

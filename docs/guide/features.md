@@ -47,11 +47,9 @@ Launch0 includes a built-in **Notes** page — like a private chat with yourself
 | Swipe left | Open Notes *(default)* or a favorite app |
 | Swipe right | Open a favorite app |
 | Swipe down | Open notifications *(default)* or search |
-| Double tap | Lock the screen |
 | Long press | Open settings |
 
 - **Configurable** — the swipe-left action (Notes or an app) and the swipe-down action (notifications or search) are set in **Settings → Gestures**. You can assign apps to swipe-left and swipe-right, and long-press those rows to enable or disable them.
-- **Double tap to lock** — locks the screen instantly. On Android 9+ this uses an accessibility service; on older versions it uses the device-admin API. Either way it's optional and off by default.
 
 ## Do Not Disturb
 

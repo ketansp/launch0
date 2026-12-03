@@ -348,7 +348,7 @@ shot 14 settings-dnd-duration "How long to hold notifications — 30 / 45 / 60 /
 scroll_to_text "Gestures" >/dev/null 2>&1
 tap id tvGestures; settle 1
 reveal_row "Swipe left for"
-shot 15 settings-gestures "Gestures — swipe and double-tap actions"
+shot 15 settings-gestures "Gestures — swipe actions"
 expand_setting "Swipe left for" swipeLeftAction
 shot 16 settings-swipe-left "Swipe-left action — open Notes or launch an app"
 

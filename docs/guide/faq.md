@@ -36,12 +36,6 @@ Yes. Launch0 is text-first, but icons are optional. In **Settings**, turn on **S
 
 In **Settings**, set the number of home apps (0–8). Then long-press any slot on the home screen to pick or change the app it points to. You can also adjust alignment (left, center, right, and an optional bottom position) from Settings.
 
-## Double tap to lock doesn't work
-
-This feature requires the accessibility service to be enabled. Go to **Settings > Gestures > Double tap to lock** and follow the prompts to enable it.
-
-If it still doesn't work after enabling, try toggling the accessibility service off and on again in your device's accessibility settings.
-
 ## How do I rename an app?
 
 Open the app drawer (swipe up), then start typing. You'll see a rename option appear.
