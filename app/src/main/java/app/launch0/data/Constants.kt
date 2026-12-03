@@ -55,6 +55,12 @@ object Constants {
         val DURATION_OPTIONS = intArrayOf(30, 45, 60, 90, 120, 180)
     }
 
+    object Reminder {
+        const val SNOOZE_MINUTES = 10
+        // "In X minutes" choices offered when setting a reminder.
+        val IN_MINUTES_OPTIONS = intArrayOf(10, 30, 60, 180)
+    }
+
     object DistractionTimer {
         // Escalating mode: wait = BASE * 2^(opens today), capped at MAX. Fixed mode: FIXED.
         const val BASE_WAIT_SECONDS = 10

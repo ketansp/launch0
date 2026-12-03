@@ -8,6 +8,7 @@ package app.launch0.data
  * app-internal storage and referenced here by their absolute file path ([mediaPath]).
  *
  * Text entries double as to-dos: [done] marks them complete and [urgent] flags them as important.
+ * Any entry can carry a [reminder]; a done entry's reminder is paused until it is reopened.
  */
 data class NotesEntry(
     val id: Long,
@@ -18,6 +19,7 @@ data class NotesEntry(
     val done: Boolean = false,
     val urgent: Boolean = false,
     val durationMs: Long = 0L,
+    val reminder: NoteReminder? = null,
 ) {
     val isImage: Boolean get() = type == TYPE_IMAGE
     val isAudio: Boolean get() = type == TYPE_AUDIO

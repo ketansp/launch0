@@ -15,6 +15,13 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <!--Used only for reminders set on notes: showing the reminder (Android 13+ asks first),
+        delivering it on time (the user turns on "Alarms & reminders"; without it Android may
+        deliver it a few minutes late), and re-arming reminders after a reboot. Reminders are
+        stored and scheduled on the device; nothing leaves it.-->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!--
         Launch0 does not use QUERY_ALL_PACKAGES. Google Play treats the installed-app
@@ -156,6 +163,20 @@
                 android:resource="@xml/policies" />
             <intent-filter>
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Reminder alarms, the reminder notification's buttons, and re-arming reminders after
+             events that wipe or shift alarms. -->
+        <receiver
+            android:name=".helper.ReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
 

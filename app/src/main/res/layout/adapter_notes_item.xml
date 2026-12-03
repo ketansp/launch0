@@ -5,7 +5,8 @@
   voice memos all share a fixed ~75%-of-width column so every box reads at one consistent width that
   adapts across screen sizes. An urgent entry swaps its box outline for an accent-red one. The
   urgent/done toggles sit in the right-edge gutter, vertically centered against the active box so they
-  read clearly regardless of box height. A footer below carries the timestamp on its own line.
+  read clearly regardless of box height. A footer below carries the timestamp and, when one is set, the
+  entry's reminder.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -154,6 +155,23 @@
             android:textColor="?attr/primaryColorTrans50"
             android:textSize="11sp"
             tools:text="9:41 AM" />
+
+        <!-- Reminder set on this entry (bell + when); tap to change it. Hidden when there is none. -->
+        <TextView
+            android:id="@+id/notesReminder"
+            style="@style/TextSmallLight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackground"
+            android:drawablePadding="4dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="2dp"
+            android:textColor="?attr/primaryColorTrans50"
+            android:textSize="11sp"
+            android:visibility="gone"
+            tools:text="Tomorrow, 9:00 AM"
+            tools:visibility="visible" />
 
     </LinearLayout>
 

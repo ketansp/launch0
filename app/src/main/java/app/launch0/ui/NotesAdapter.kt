@@ -11,15 +11,19 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.content.res.ColorStateList
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.text.util.LinkifyCompat
+import androidx.core.widget.TextViewCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import app.launch0.R
 import app.launch0.data.NotesEntry
+import app.launch0.helper.Reminders
+import app.launch0.helper.dpToPx
 import app.launch0.helper.getColorFromAttr
 import app.launch0.databinding.AdapterNotesDateBinding
 import app.launch0.databinding.AdapterNotesItemBinding
@@ -46,6 +50,8 @@ class NotesAdapter(
     private val onAudioClick: (NotesEntry) -> Unit,
     private val onToggleDone: (NotesEntry) -> Unit,
     private val onToggleUrgent: (NotesEntry) -> Unit,
+    // Null where the reminder can't be changed from (search), so the label isn't tappable there.
+    private val onReminderClick: ((NotesEntry) -> Unit)? = null,
 ) : ListAdapter<NotesRow, RecyclerView.ViewHolder>(DIFF_CALLBACK) {
 
     /** Id of the voice note currently loaded in the player, or null. Drives the play/pause glyph. */
@@ -83,7 +89,7 @@ class NotesAdapter(
             is NotesRow.DateHeader -> (holder as DateViewHolder).bind(row)
             is NotesRow.Item -> (holder as ItemViewHolder).bind(
                 row.entry, playingId, paused, onItemLongClick, onImageClick, onAudioClick,
-                onToggleDone, onToggleUrgent,
+                onToggleDone, onToggleUrgent, onReminderClick,
             )
         }
     }
@@ -107,8 +113,10 @@ class NotesAdapter(
             onAudioClick: (NotesEntry) -> Unit,
             onToggleDone: (NotesEntry) -> Unit,
             onToggleUrgent: (NotesEntry) -> Unit,
+            onReminderClick: ((NotesEntry) -> Unit)?,
         ) = with(binding) {
             notesTime.text = timeFormat.format(Date(entry.timestamp))
+            bindReminder(entry, onReminderClick)
 
             // The urgent/done toggles now live in the shared footer below every box, so they apply to
             // text, image and voice notes alike.
@@ -175,6 +183,32 @@ class NotesAdapter(
             notesText.setOnLongClickListener(onLongPress)
             notesImage.setOnLongClickListener(onLongPress)
             notesAudio.setOnLongClickListener(onLongPress)
+        }
+
+        /** Shows "bell + when" for an entry's reminder. A done entry's reminder is paused, so hidden. */
+        private fun bindReminder(entry: NotesEntry, onReminderClick: ((NotesEntry) -> Unit)?) = with(binding) {
+            val reminder = entry.reminder
+            if (reminder == null || entry.done) {
+                notesReminder.isVisible = false
+                notesReminder.setOnClickListener(null)
+                return@with
+            }
+            val ctx = root.context
+            notesReminder.isVisible = true
+            notesReminder.text = Reminders.describe(ctx, reminder)
+            val size = 12.dpToPx()
+            val bell = ContextCompat.getDrawable(ctx, R.drawable.ic_notif_bell)?.mutate()
+            bell?.setBounds(0, 0, size, size)
+            notesReminder.setCompoundDrawablesRelative(bell, null, null, null)
+            TextViewCompat.setCompoundDrawableTintList(
+                notesReminder,
+                ColorStateList.valueOf(ctx.getColorFromAttr(R.attr.primaryColorTrans50))
+            )
+            if (onReminderClick != null) notesReminder.setOnClickListener { onReminderClick(entry) }
+            else {
+                notesReminder.setOnClickListener(null)
+                notesReminder.isClickable = false
+            }
         }
 
         private fun bindTodoToggles(

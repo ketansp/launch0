@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: 18 July 2026**
+**Last updated: 3 December 2026**
 
 Launch0 is a text-only home screen for Android. It is built so that privacy is a property of how the app *works*, not a promise you have to trust. There is no telemetry to turn off, because none was ever added. There is no account to create, no profile to build, and no server for your data to travel to — Launch0 doesn't even request permission to use the internet.
 
@@ -38,7 +38,7 @@ All of your Launch0 data is stored **locally, in the app's private sandbox** on 
 |------|-----------------|-------|
 | Settings & preferences (theme, gestures, home apps, text size, etc.) | Android `SharedPreferences` | App-private storage |
 | Home-screen app choices, hidden apps, custom app names | `SharedPreferences` | App-private storage |
-| Notes text & to-dos (with their done/urgent flags and timestamps) | JSON in a private `SharedPreferences` file | App-private storage |
+| Notes text & to-dos (with their done/urgent flags, timestamps and any reminder you set) | JSON in a private `SharedPreferences` file | App-private storage |
 | Note images (attached or shared in) | Copied into a private folder | App-private internal storage |
 | Voice memos | Recorded audio files (`.m4a`) | App-private internal storage |
 
@@ -70,6 +70,9 @@ Launch0 requests only the permissions its features need, and nearly all of them 
 | Set alarm | Opening your clock/alarm app | Only if you use it |
 | Request delete packages | Uninstalling an app from the drawer | Only when you uninstall |
 | Microphone (`RECORD_AUDIO`) | Recording voice notes in Notes | Only if you record a voice note |
+| Notifications (`POST_NOTIFICATIONS`) | Showing reminders you set on notes | Only if you set a timed reminder |
+| Alarms & reminders (`SCHEDULE_EXACT_ALARM`) | Delivering reminders on the minute | Optional; without it reminders may arrive a few minutes late |
+| Run at startup (`RECEIVE_BOOT_COMPLETED`) | Re-arming your reminders after the phone restarts | Granted automatically; does nothing unless you have reminders |
 | Usage access (`PACKAGE_USAGE_STATS`) | Showing screen time next to your apps | Optional |
 | Accessibility service | Double-tap-to-lock gesture (Android 9+) | Optional, off by default |
 | Notification access | Holding notifications for Do Not Disturb | Optional |
@@ -102,7 +105,8 @@ The built-in Notes page is a private space that works like a chat with yourself.
 
 - **Voice memos** are recorded with your microphone only while you are actively recording a note, and only after you grant the microphone permission. The resulting audio file is saved privately on your device. Launch0 does no speech recognition and no processing of the audio beyond letting you play it back.
 - **Images** you attach, or share into Notes from another app, are copied into Launch0's private storage so they remain available to you. They are not sent anywhere.
-- **Deleting** a note also deletes any image or audio file that belonged to it.
+- **Reminders** you set on a note are stored with that note and scheduled with Android's alarm service on your device. When one is due, Launch0 shows a local notification; nothing is sent anywhere. "When I open an app" reminders are checked by the launcher itself as you open that app, and need no permission.
+- **Deleting** a note also deletes any image or audio file that belonged to it, and cancels its reminder.
 
 Nothing in Notes is uploaded, indexed by anyone else, or shared unless *you* explicitly choose to share an entry to another app.
 

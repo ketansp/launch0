@@ -49,6 +49,7 @@ class Prefs(context: Context) {
     private val DND_HELD_KEYS = "DND_HELD_KEYS"
     private val DND_RELEASED_KEYS = "DND_RELEASED_KEYS"
     private val DISTRACTION_APPS = "DISTRACTION_APPS"
+    private val EXACT_ALARM_PROMPT_SHOWN = "EXACT_ALARM_PROMPT_SHOWN"
     private val DISTRACTION_WAIT_ESCALATING = "DISTRACTION_WAIT_ESCALATING"
     private val DISTRACTION_COUNTS_DAY = "DISTRACTION_COUNTS_DAY"
     private val DISTRACTION_OPEN_COUNTS = "DISTRACTION_OPEN_COUNTS"
@@ -337,6 +338,11 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putStringSet(DND_RELEASED_KEYS, value).apply() }
 
     // Distraction timer (wait screen before opening flagged apps)
+    // Whether the one-time "allow on-time reminders" (exact alarm) explanation has been shown.
+    var exactAlarmPromptShown: Boolean
+        get() = prefs.getBoolean(EXACT_ALARM_PROMPT_SHOWN, false)
+        set(value) = prefs.edit { putBoolean(EXACT_ALARM_PROMPT_SHOWN, value).apply() }
+
     var distractionApps: MutableSet<String>
         get() = prefs.getStringSet(DISTRACTION_APPS, mutableSetOf())?.toMutableSet() ?: mutableSetOf()
         set(value) = prefs.edit { putStringSet(DISTRACTION_APPS, value).apply() }

@@ -13,6 +13,7 @@ import android.provider.Settings
 import android.view.View
 import android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.IntentCompat
@@ -24,6 +25,7 @@ import app.launch0.data.Constants
 import app.launch0.data.NotesStore
 import app.launch0.data.Prefs
 import app.launch0.databinding.ActivityMainBinding
+import app.launch0.helper.Reminders
 import app.launch0.helper.getColorFromAttr
 import app.launch0.helper.hasBeenHours
 import app.launch0.helper.hasBeenMinutes
@@ -42,6 +44,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val EXTRA_SHARE_HANDLED = "app.launch0.SHARE_HANDLED"
+private const val EXTRA_REMINDER_HANDLED = "app.launch0.REMINDER_HANDLED"
 
 class MainActivity : AppCompatActivity() {
 
@@ -50,6 +53,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var viewModel: MainViewModel
     private lateinit var binding: ActivityMainBinding
     private var timerJob: Job? = null
+    private var appReminderDialog: AlertDialog? = null
 
     /**
      * Set when we intentionally launch another activity (e.g. the image picker for notes) and expect
@@ -115,6 +119,11 @@ class MainActivity : AppCompatActivity() {
         window.addFlags(FLAG_LAYOUT_NO_LIMITS)
 
         handleShareIntent(intent)
+        handleReminderIntent(intent)
+
+        // Alarms are lost on reboot, force-stop and when "Alarms & reminders" is revoked; re-arm
+        // reminders whenever the launcher starts so none are silently dropped.
+        lifecycleScope.launch(Dispatchers.IO) { Reminders.rescheduleAll(applicationContext) }
     }
 
     override fun onStart() {
@@ -129,6 +138,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onStop() {
+        appReminderDialog?.dismiss()
         if (!awaitingActivityResult) backToHomeScreen()
         super.onStop()
     }
@@ -152,8 +162,18 @@ class MainActivity : AppCompatActivity() {
         setIntent(intent)
         if (isShareIntent(intent))
             handleShareIntent(intent)
-        else
+        else if (!handleReminderIntent(intent))
             backToHomeScreen()
+    }
+
+    /** Opens Notes when a reminder notification is tapped. Returns true if [intent] was one. */
+    private fun handleReminderIntent(intent: Intent?): Boolean {
+        if (intent?.action != Reminders.ACTION_OPEN_NOTES) return false
+        // Don't reopen Notes when the activity is recreated with the same intent.
+        if (intent.getBooleanExtra(EXTRA_REMINDER_HANDLED, false)) return true
+        intent.putExtra(EXTRA_REMINDER_HANDLED, true)
+        openNotesScreen()
+        return true
     }
 
     private fun isShareIntent(intent: Intent?): Boolean =
@@ -254,6 +274,9 @@ class MainActivity : AppCompatActivity() {
         viewModel.checkForMessages.observe(this) {
             checkForMessages()
         }
+        viewModel.appReminder.observe(this) {
+            showAppReminder(it)
+        }
         viewModel.showDialog.observe(this) {
             when (it) {
                 Constants.Dialog.DIGITAL_WELLBEING -> {
@@ -264,6 +287,31 @@ class MainActivity : AppCompatActivity() {
 
             }
         }
+    }
+
+    /**
+     * "Before you open X": shows the notes waiting for this app. Opening the app uses those
+     * reminders up; cancelling keeps them (and doesn't open the app).
+     */
+    private fun showAppReminder(prompt: AppReminderPrompt) {
+        appReminderDialog?.dismiss()
+        val label = prompt.app.appLabel
+        val summaries = prompt.entries.map { Reminders.entrySummary(this, it) }
+        val message = if (summaries.size == 1) summaries.first()
+        else summaries.joinToString("\n\n") { "• $it" }
+        appReminderDialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.reminder_before_opening, label))
+            .setMessage(message)
+            .setPositiveButton(getString(R.string.reminder_open_app, label)) { _, _ ->
+                val ids = prompt.entries.map { it.id }
+                lifecycleScope.launch(Dispatchers.IO) {
+                    Reminders.consumeAppReminders(applicationContext, ids)
+                }
+                viewModel.selectedApp(prompt.app, prompt.flag, skipReminders = true)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .setOnDismissListener { appReminderDialog = null }
+            .show()
     }
 
     private fun showMessageDialog(title: Int, message: Int, action: Int, clickListener: () -> Unit) {

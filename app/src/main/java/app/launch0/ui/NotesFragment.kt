@@ -1,6 +1,9 @@
 package app.launch0.ui
 
 import android.Manifest
+import android.app.DatePickerDialog
+import android.app.Dialog
+import android.app.TimePickerDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -11,18 +14,28 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.provider.Settings
+import android.text.InputType
+import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -32,9 +45,16 @@ import app.launch0.MainActivity
 import app.launch0.MainViewModel
 import app.launch0.NotesSearchActivity
 import app.launch0.R
+import app.launch0.data.AppModel
+import app.launch0.data.Constants
+import app.launch0.data.NoteReminder
 import app.launch0.data.NotesEntry
 import app.launch0.data.NotesStore
+import app.launch0.data.Prefs
 import app.launch0.databinding.FragmentNotesBinding
+import app.launch0.helper.Reminders
+import app.launch0.helper.dpToPx
+import app.launch0.helper.getAppsList
 import app.launch0.helper.getColorFromAttr
 import app.launch0.helper.showToast
 import app.launch0.listener.OnSwipeTouchListener
@@ -44,6 +64,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Calendar
 import java.util.Locale
 
 /**
@@ -59,6 +80,14 @@ class NotesFragment : androidx.fragment.app.Fragment() {
     private var imageViewerBackCallback: OnBackPressedCallback? = null
 
     private var editingId: Long? = null
+
+    /**
+     * The action/reminder dialog currently showing, if any. The launcher pops back to the home
+     * screen whenever it is backgrounded, which destroys this fragment but not dialogs attached to
+     * the activity; they are dismissed in [onDestroyView] so none can call back into a detached
+     * fragment. The flows open one dialog at a time, so tracking the latest is enough.
+     */
+    private var activeDialog: Dialog? = null
 
     // Recording state
     private var recorder: MediaRecorder? = null
@@ -82,6 +111,13 @@ class NotesFragment : androidx.fragment.app.Fragment() {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) startRecording()
             else requireContext().showToast(getString(R.string.notes_mic_permission))
+        }
+
+    private val requestNotificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val ctx = context ?: return@registerForActivityResult
+            if (granted) maybeAskForExactAlarms()
+            else ctx.showToast(getString(R.string.reminder_notifications_off), Toast.LENGTH_LONG)
         }
 
     override fun onCreateView(
@@ -108,6 +144,8 @@ class NotesFragment : androidx.fragment.app.Fragment() {
 
     override fun onResume() {
         super.onResume()
+        // Refresh when a reminder fires, or its notification is snoozed or marked done, while open.
+        Reminders.onChanged = { if (_binding != null) loadEntries(scrollToBottom = false) }
         // Reflect anything added via the share sheet while we were away.
         loadEntries(scrollToBottom = true)
     }
@@ -129,8 +167,9 @@ class NotesFragment : androidx.fragment.app.Fragment() {
             onItemLongClick = { onItemLongClick(it) },
             onImageClick = { showFullImage(it) },
             onAudioClick = { togglePlayback(it) },
-            onToggleDone = { entry -> updateEntry(entry.copy(done = !entry.done)) },
-            onToggleUrgent = { entry -> updateEntry(entry.copy(urgent = !entry.urgent)) },
+            onToggleDone = { entry -> modifyEntry(entry.id) { it.copy(done = !entry.done) } },
+            onToggleUrgent = { entry -> modifyEntry(entry.id) { it.copy(urgent = !entry.urgent) } },
+            onReminderClick = { showReminderOptions(it) },
         )
         binding.recyclerView.layoutManager =
             LinearLayoutManager(requireContext()).apply { stackFromEnd = true }
@@ -275,9 +314,13 @@ class NotesFragment : androidx.fragment.app.Fragment() {
         updateBanner()
     }
 
-    private fun updateEntry(entry: NotesEntry) {
+    /**
+     * Applies [transform] to the latest stored copy of the entry, so a toggle never overwrites a
+     * change made meanwhile by a reminder (a one-off reminder clears itself once it has fired).
+     */
+    private fun modifyEntry(id: Long, transform: (NotesEntry) -> NotesEntry) {
         viewLifecycleOwner.lifecycleScope.launch {
-            withContext(Dispatchers.IO) { notesStore.update(entry) }
+            withContext(Dispatchers.IO) { notesStore.modify(id, transform) }
             loadEntries(scrollToBottom = false)
         }
     }
@@ -335,27 +378,34 @@ class NotesFragment : androidx.fragment.app.Fragment() {
 
     // region Long-press actions
 
+    /** Copy/share/edit for text, then reminder and delete for every kind of entry. */
     private fun onItemLongClick(entry: NotesEntry) {
-        if (entry.isText) showTextActions(entry) else confirmDelete(entry)
+        val actions = mutableListOf<Pair<String, () -> Unit>>()
+        if (entry.isText) {
+            actions += getString(R.string.notes_copy) to { copyText(entry.text) }
+            actions += getString(R.string.notes_share) to { shareText(entry.text) }
+            actions += getString(R.string.notes_edit) to { startEditing(entry) }
+        }
+        val reminderLabel = if (entry.reminder != null) R.string.reminder_change else R.string.reminder_set
+        actions += getString(reminderLabel) to { showReminderOptions(entry) }
+        actions += getString(R.string.notes_delete) to { confirmDelete(entry) }
+        showActions(null, actions)
     }
 
-    private fun showTextActions(entry: NotesEntry) {
-        val items = arrayOf(
-            getString(R.string.notes_copy),
-            getString(R.string.notes_share),
-            getString(R.string.notes_edit),
-            getString(R.string.notes_delete),
+    private fun showActions(title: String?, actions: List<Pair<String, () -> Unit>>) {
+        val ctx = context ?: return
+        track(
+            AlertDialog.Builder(ctx)
+                .setTitle(title)
+                .setItems(actions.map { it.first }.toTypedArray()) { _, which -> actions[which].second() }
+                .create()
         )
-        AlertDialog.Builder(requireContext())
-            .setItems(items) { _, which ->
-                when (which) {
-                    0 -> copyText(entry.text)
-                    1 -> shareText(entry.text)
-                    2 -> startEditing(entry)
-                    3 -> confirmDelete(entry)
-                }
-            }
-            .show()
+    }
+
+    /** Shows [dialog] and remembers it so [onDestroyView] can dismiss it. */
+    private fun track(dialog: Dialog) {
+        activeDialog = dialog
+        dialog.show()
     }
 
     private fun copyText(text: String) {
@@ -371,6 +421,217 @@ class NotesFragment : androidx.fragment.app.Fragment() {
         }
         (activity as? MainActivity)?.setAwaitingActivityResult()
         startActivity(Intent.createChooser(intent, getString(R.string.notes_share)))
+    }
+
+    // endregion
+
+    // region Reminders
+
+    private fun showReminderOptions(entry: NotesEntry) {
+        val ctx = context ?: return
+        val actions = mutableListOf<Pair<String, () -> Unit>>()
+        Constants.Reminder.IN_MINUTES_OPTIONS.forEach { minutes ->
+            val label = if (minutes % 60 == 0)
+                resources.getQuantityString(R.plurals.reminder_in_hours, minutes / 60, minutes / 60)
+            else
+                resources.getQuantityString(R.plurals.reminder_in_minutes, minutes, minutes)
+            actions += label to {
+                setReminder(entry, NoteReminder.once(System.currentTimeMillis() + minutes * 60_000L))
+            }
+        }
+        actions += getString(R.string.reminder_pick_time) to { pickDateTime(entry) }
+        actions += getString(R.string.reminder_repeat) to { pickRepeat(entry) }
+        actions += getString(R.string.reminder_on_app_open) to { pickReminderApp(entry) }
+        if (entry.reminder != null)
+            actions += getString(R.string.reminder_remove) to { setReminder(entry, null) }
+        // The title shows the reminder that's already set, if any.
+        showActions(entry.reminder?.let { Reminders.describe(ctx, it) }, actions)
+    }
+
+    private fun pickDateTime(entry: NotesEntry) {
+        val ctx = context ?: return
+        val today = Calendar.getInstance()
+        val dialog = DatePickerDialog(ctx, { _, year, month, day ->
+            pickTime { hour, minute ->
+                val at = Calendar.getInstance().apply {
+                    set(year, month, day, hour, minute, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }.timeInMillis
+                if (at <= System.currentTimeMillis())
+                    context?.showToast(getString(R.string.reminder_time_passed))
+                else
+                    setReminder(entry, NoteReminder.once(at))
+            }
+        }, today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH))
+        dialog.datePicker.minDate = today.timeInMillis - 1000
+        track(dialog)
+    }
+
+    /** A time picker that opens on the next whole hour, honouring the 12/24-hour setting. */
+    private fun pickTime(onPicked: (hour: Int, minute: Int) -> Unit) {
+        val ctx = context ?: return
+        val nextHour = Calendar.getInstance().apply { add(Calendar.HOUR_OF_DAY, 1) }
+        track(
+            TimePickerDialog(
+                ctx,
+                { _, hour, minute -> onPicked(hour, minute) },
+                nextHour.get(Calendar.HOUR_OF_DAY),
+                0,
+                DateFormat.is24HourFormat(ctx),
+            )
+        )
+    }
+
+    private fun pickRepeat(entry: NotesEntry) {
+        showActions(
+            getString(R.string.reminder_repeat_title),
+            listOf(
+                getString(R.string.reminder_repeat_daily) to { pickRepeatTime(entry, NoteReminder.REPEAT_DAILY, 0) },
+                getString(R.string.reminder_repeat_weekdays) to { pickRepeatTime(entry, NoteReminder.REPEAT_WEEKDAYS, 0) },
+                getString(R.string.reminder_repeat_weekly) to { pickRepeatDay(entry) },
+            )
+        )
+    }
+
+    private fun pickRepeatDay(entry: NotesEntry) {
+        // List the week from the locale's first day (Monday in most places, Sunday in some).
+        val firstDay = Calendar.getInstance().firstDayOfWeek
+        val days = (0 until 7).map { (firstDay - 1 + it) % 7 + 1 }
+        showActions(
+            getString(R.string.reminder_pick_day),
+            days.map { day -> Reminders.dayName(day) to { pickRepeatTime(entry, NoteReminder.REPEAT_WEEKLY, day) } }
+        )
+    }
+
+    private fun pickRepeatTime(entry: NotesEntry, repeat: String, dayOfWeek: Int) {
+        pickTime { hour, minute ->
+            setReminder(entry, NoteReminder.repeating(repeat, hour * 60 + minute, dayOfWeek))
+        }
+    }
+
+    /** One app in the "when I open…" picker; [toString] is what the list shows and filters on. */
+    private class AppChoice(val label: String, val packageName: String) {
+        override fun toString() = label
+    }
+
+    private fun pickReminderApp(entry: NotesEntry) {
+        if (_binding == null) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            // Visible apps only: hidden apps stay out of sight here too. One row per app, even
+            // when it is installed in both the personal and work profile.
+            val apps = getAppsList(ctx, Prefs(ctx), includeRegularApps = true, includeHiddenApps = false)
+                .filterIsInstance<AppModel.App>()
+                .filter { it.appPackage != ctx.packageName }
+                .distinctBy { it.appPackage }
+                .map { AppChoice(it.appLabel, it.appPackage) }
+            if (_binding == null) return@launch
+            showAppPicker(entry, apps)
+        }
+    }
+
+    private fun showAppPicker(entry: NotesEntry, apps: List<AppChoice>) {
+        val ctx = requireContext()
+        val listAdapter = ArrayAdapter(ctx, android.R.layout.simple_list_item_1, apps.toMutableList())
+        val search = EditText(ctx).apply {
+            hint = getString(R.string.reminder_search_apps)
+            isSingleLine = true
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_FILTER
+        }
+        val list = ListView(ctx).apply { adapter = listAdapter }
+        val padding = 20.dpToPx()
+        val content = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(padding, padding / 2, padding, 0)
+            addView(search, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            addView(list, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 360.dpToPx()))
+        }
+        val dialog = AlertDialog.Builder(ctx)
+            .setTitle(R.string.reminder_pick_app)
+            .setView(content)
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        search.doAfterTextChanged { listAdapter.filter.filter(it) }
+        list.setOnItemClickListener { _, _, position, _ ->
+            listAdapter.getItem(position)?.let { setReminder(entry, NoteReminder.onAppOpen(it.packageName, it.label)) }
+            dialog.dismiss()
+        }
+        track(dialog)
+    }
+
+    /** Saves (or with null, removes) [entry]'s reminder, then asks for what a timed one needs. */
+    private fun setReminder(entry: NotesEntry, reminder: NoteReminder?) {
+        if (_binding == null) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                notesStore.modify(entry.id) {
+                    // A done to-do's reminder never fires, so setting one reopens the to-do.
+                    if (reminder != null) it.copy(reminder = reminder, done = false)
+                    else it.copy(reminder = null)
+                }
+            }
+            if (_binding == null) return@launch
+            loadEntries(scrollToBottom = false)
+            val ctx = requireContext()
+            if (reminder == null) {
+                ctx.showToast(getString(R.string.reminder_removed))
+                return@launch
+            }
+            ctx.showToast(getString(R.string.reminder_saved, Reminders.describe(ctx, reminder)))
+            // App-open reminders show inside the launcher and need no permission.
+            if (!reminder.isAppTrigger) ensureReminderPermissions()
+        }
+    }
+
+    /** Timed reminders need the notifications permission (Android 13+) to be able to alert. */
+    private fun ensureReminderPermissions() {
+        val ctx = context ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            return
+        }
+        if (!Reminders.canPostNotifications(ctx)) {
+            ctx.showToast(getString(R.string.reminder_notifications_off), Toast.LENGTH_LONG)
+            return
+        }
+        maybeAskForExactAlarms()
+    }
+
+    /**
+     * Explains, once, that reminders can arrive a few minutes late unless the user turns on
+     * "Alarms & reminders" for Launch0 (off by default on Android 14+), and offers that screen.
+     */
+    private fun maybeAskForExactAlarms() {
+        val ctx = context ?: return
+        if (Reminders.canScheduleExact(ctx)) return
+        val prefs = Prefs(ctx)
+        if (prefs.exactAlarmPromptShown) return
+        prefs.exactAlarmPromptShown = true
+        track(
+            AlertDialog.Builder(ctx)
+                .setTitle(R.string.reminder_exact_title)
+                .setMessage(R.string.reminder_exact_message)
+                .setPositiveButton(R.string.reminder_exact_allow) { _, _ -> openExactAlarmSettings() }
+                .setNegativeButton(R.string.reminder_not_now, null)
+                .create()
+        )
+    }
+
+    private fun openExactAlarmSettings() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        try {
+            // Keep the notes screen in place while the user is in system settings.
+            (activity as? MainActivity)?.setAwaitingActivityResult()
+            startActivity(
+                Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                    .setData("package:${requireContext().packageName}".toUri())
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     // endregion
@@ -562,6 +823,7 @@ class NotesFragment : androidx.fragment.app.Fragment() {
 
     override fun onPause() {
         super.onPause()
+        Reminders.onChanged = null
         if (isRecording) stopRecording(save = true)
         stopPlayback()
     }
@@ -570,6 +832,8 @@ class NotesFragment : androidx.fragment.app.Fragment() {
         super.onDestroyView()
         if (isRecording) stopRecording(save = false)
         stopPlayback()
+        activeDialog?.dismiss()
+        activeDialog = null
         imageViewerBackCallback = null
         _binding = null
     }

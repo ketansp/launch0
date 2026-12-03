@@ -15,7 +15,9 @@ import androidx.work.WorkManager
 import app.launch0.data.AppModel
 import app.launch0.data.CalendarEvent
 import app.launch0.data.Constants
+import app.launch0.data.NotesEntry
 import app.launch0.data.Prefs
+import app.launch0.helper.Reminders
 import app.launch0.helper.SingleLiveEvent
 import app.launch0.helper.WallpaperWorker
 import app.launch0.helper.formattedTimeSpent
@@ -33,6 +35,8 @@ import kotlinx.coroutines.withContext
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
+/** An app the user is about to open that has notes waiting for it ("remind me when I open…"). */
+data class AppReminderPrompt(val app: AppModel, val flag: Int, val entries: List<NotesEntry>)
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val appContext by lazy { application.applicationContext }
@@ -59,8 +63,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val checkForMessages = SingleLiveEvent<Unit?>()
     val resetLauncherLiveData = SingleLiveEvent<Unit?>()
     val notesUpdated = SingleLiveEvent<Unit?>()
+    val appReminder = SingleLiveEvent<AppReminderPrompt>()
 
-    fun selectedApp(appModel: AppModel, flag: Int) {
+    /**
+     * Every app launch from Launch0 (home, drawer, gestures, clock/calendar shortcuts, the
+     * distraction wait screen) comes through here, which makes it the one place to catch
+     * "remind me when I open this app" notes. When some are waiting, the launch is held back and
+     * [appReminder] asks first; the prompt calls back with [skipReminders] to go ahead.
+     */
+    fun selectedApp(appModel: AppModel, flag: Int, skipReminders: Boolean = false) {
+        if (!skipReminders && (flag == Constants.FLAG_LAUNCH_APP || flag == Constants.FLAG_HIDDEN_APPS)) {
+            val waiting = Reminders.pendingForApp(appContext, appModel.appPackage)
+            if (waiting.isNotEmpty()) {
+                appReminder.value = AppReminderPrompt(appModel, flag, waiting)
+                return
+            }
+        }
         when (flag) {
             Constants.FLAG_LAUNCH_APP -> {
                 when (appModel) {

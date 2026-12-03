@@ -20,7 +20,13 @@ Launch0 includes a built-in **Notes** page — like a private chat with yourself
 - **Voice notes** — record an audio memo, then play, pause, and resume it inline. Each shows its duration. Requires microphone permission.
 - **Images** — attach an image from the picker, or **share an image into Notes** from any other app via Android's share sheet. Tap an image to view it full-screen.
 - **Clickable links** — URLs and email addresses in your notes become tappable automatically.
-- **Message actions** — long-press any note to **copy**, **share**, **edit**, or **delete** it.
+- **Message actions** — long-press any note to **copy**, **share**, **edit**, set a **reminder**, or **delete** it.
+- **Reminders** — long-press any note and choose **Remind me…**:
+  - **In 10 minutes, 30 minutes, 1 hour or 3 hours**, or **at a date and time** you pick.
+  - **Repeating** — every day, on weekdays (Mon–Fri), or once a week at a set time.
+  - **When I open an app** — the next time you open that app from Launch0, the note shows first, before the app opens. Apps opened from elsewhere (a notification, recent apps) don't trigger it. No permission needed.
+
+  Timed reminders arrive as a notification with **Done** and **Snooze 10 min** buttons. A reminder's time shows under its note; tap it to change it. Ticking a to-do as done pauses its reminder. Timed reminders need the notifications permission (Android 13+). To get them on the minute, turn on **Alarms & reminders** for Launch0 when asked; without it, Android may deliver them a few minutes late.
 - **Date dividers** — notes are grouped by day with Today / Yesterday labels and full dates for older entries.
 - **Search** — a dedicated search page filters your notes as you type, with results anchored next to the keyboard for quick reach.
 

@@ -275,6 +275,54 @@
     <string name="notes_play_symbol" translatable="false">▶</string>
     <string name="notes_pause_symbol" translatable="false">⏸</string>
 
+    <!-- Reminders on notes -->
+    <string name="reminder_set">Remind me…</string>
+    <string name="reminder_change">Change reminder…</string>
+    <plurals name="reminder_in_minutes">
+        <item quantity="one">In %d minute</item>
+        <item quantity="other">In %d minutes</item>
+    </plurals>
+    <plurals name="reminder_in_hours">
+        <item quantity="one">In %d hour</item>
+        <item quantity="other">In %d hours</item>
+    </plurals>
+    <string name="reminder_pick_time">At a date and time…</string>
+    <string name="reminder_repeat">Repeat…</string>
+    <string name="reminder_repeat_title">Repeat</string>
+    <string name="reminder_on_app_open">When I open an app…</string>
+    <string name="reminder_remove">Remove reminder</string>
+    <string name="reminder_repeat_daily">Every day</string>
+    <string name="reminder_repeat_weekdays">Weekdays (Mon–Fri)</string>
+    <string name="reminder_repeat_weekly">Every week</string>
+    <string name="reminder_pick_day">Which day?</string>
+    <string name="reminder_pick_app">Remind me when I open…</string>
+    <string name="reminder_search_apps">Search apps</string>
+    <string name="reminder_time_passed">That time has already passed</string>
+    <string name="reminder_saved">Reminder: %1$s</string>
+    <string name="reminder_removed">Reminder removed</string>
+    <string name="reminder_label_today">Today, %1$s</string>
+    <string name="reminder_label_tomorrow">Tomorrow, %1$s</string>
+    <string name="reminder_label_date">%1$s, %2$s</string>
+    <string name="reminder_label_daily">Every day, %1$s</string>
+    <string name="reminder_label_weekdays">Weekdays, %1$s</string>
+    <string name="reminder_label_weekly">Every %1$s, %2$s</string>
+    <string name="reminder_label_snoozed">Snoozed until %1$s</string>
+    <string name="reminder_label_app">When you open %1$s</string>
+    <string name="reminder_channel_name">Reminders</string>
+    <string name="reminder_channel_description">Reminders you set on notes</string>
+    <string name="reminder_notification_title">Reminder</string>
+    <string name="reminder_voice_note">Voice note</string>
+    <string name="reminder_image">Image</string>
+    <string name="reminder_action_done">Done</string>
+    <string name="reminder_action_snooze">Snooze 10 min</string>
+    <string name="reminder_notifications_off">Notifications are off for Launch0, so this reminder can\'t alert you</string>
+    <string name="reminder_exact_title">Allow on-time reminders?</string>
+    <string name="reminder_exact_message">Without the “Alarms &amp; reminders” permission, Android may deliver reminders a few minutes late. You can turn it on for Launch0 on the next screen.</string>
+    <string name="reminder_exact_allow">Open settings</string>
+    <string name="reminder_not_now">Not now</string>
+    <string name="reminder_before_opening">Before you open %1$s</string>
+    <string name="reminder_open_app">Open %1$s</string>
+
     <!-- First-run walkthrough -->
     <string name="walkthrough_skip">Skip</string>
     <string name="walkthrough_back">Back</string>

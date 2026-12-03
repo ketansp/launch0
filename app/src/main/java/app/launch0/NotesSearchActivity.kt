@@ -121,8 +121,8 @@ class NotesSearchActivity : AppCompatActivity() {
             onItemLongClick = { onItemLongClick(it) },
             onImageClick = {},
             onAudioClick = {},
-            onToggleDone = { entry -> updateEntry(entry.copy(done = !entry.done)) },
-            onToggleUrgent = { entry -> updateEntry(entry.copy(urgent = !entry.urgent)) },
+            onToggleDone = { entry -> modifyEntry(entry.id) { it.copy(done = !entry.done) } },
+            onToggleUrgent = { entry -> modifyEntry(entry.id) { it.copy(urgent = !entry.urgent) } },
         )
         // Anchor results to the bottom so they sit right above the search box and keyboard.
         binding.recyclerView.layoutManager =
@@ -206,9 +206,10 @@ class NotesSearchActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateEntry(entry: NotesEntry) {
+    /** Toggles against the latest stored copy, so a reminder change made meanwhile isn't lost. */
+    private fun modifyEntry(id: Long, transform: (NotesEntry) -> NotesEntry) {
         lifecycleScope.launch {
-            withContext(Dispatchers.IO) { notesStore.update(entry) }
+            withContext(Dispatchers.IO) { notesStore.modify(id, transform) }
             runSearch()
         }
     }
